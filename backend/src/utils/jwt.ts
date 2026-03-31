@@ -10,3 +10,7 @@ export const generateToken = (payload: Record<string, any>) => {
     }
   );
 };
+
+export const verifyToken = (token: string) => {
+  return jwt.verify(token, env.JWT_SECRET);
+};
