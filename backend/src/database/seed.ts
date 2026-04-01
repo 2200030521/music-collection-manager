@@ -13,8 +13,8 @@ export const seedSuperAdmin = async () => {
     const hashed = await hashPassword("admin");
 
     await pool.query(
-      "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
-      ["Super Admin", email, hashed, "superadmin"]
+      "INSERT INTO users (name, email, password, role,isActive) VALUES (?, ?, ?, ?)",
+      ["Super Admin", email, hashed, "superadmin",true]
     );
 
     console.log("SuperAdmin created");
