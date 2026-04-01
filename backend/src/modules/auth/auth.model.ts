@@ -8,3 +8,14 @@ export const findUserByEmail = async (email: string) => {
 
   return rows[0];
 };
+
+export const createAdminUser = async (data: any) => {
+  const { name, email, password } = data;
+
+  const [result]: any = await pool.query(
+    "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
+    [name, email, password, "admin"]
+  );
+
+  return result.insertId;
+};
