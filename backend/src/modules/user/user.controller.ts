@@ -57,3 +57,30 @@ export const deleteAdmin = async (req: Request, res: Response, next: NextFunctio
     next(error);
   }
 };
+
+export const updateUser = async (req: any, res: any, next: any) => {
+  try {
+    const { id } = req.params;
+
+    await userService.updateUserService(Number(id), req.body);
+
+    res.json({
+      success: true,
+      message: "User updated successfully",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getUserById = async (req:any, res:any) => {
+  try {
+    const id = Number(req.params.id);
+
+    const user = await userService.getUserById(id);
+
+    res.json({ data: user });
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching user" });
+  }
+};

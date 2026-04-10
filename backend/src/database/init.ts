@@ -1,11 +1,6 @@
 import mysql from "mysql2/promise";
 import { env } from "../config/env";
-import {
-  createDatabaseQuery,
-  useDatabaseQuery,
-  createUsersTable,
-  createTracksTable,
-} from "./schema";
+import { createDatabaseQuery, useDatabaseQuery,createUsersTable, createTracksTable,} from "./schema";
 
 export const initializeDatabase = async () => {
  

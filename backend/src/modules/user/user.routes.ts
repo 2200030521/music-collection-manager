@@ -12,5 +12,6 @@ router.post("/", userController.createAdmin);
 router.get("/", userController.getAdmins);
 router.patch("/:id/toggle", userController.toggleAdmin);
 router.delete("/:id", userController.deleteAdmin);
-
+router.put("/:id", userController.updateUser);
+router.get("/:id", userController.getUserById);
 export default router;

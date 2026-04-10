@@ -25,7 +25,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
 };
 
 
-export const register = async (req: any, res: any, next: any) => {
+export const register = async (req: any, res: any, next: any)=>{
   try {
     const id = await registerService(req.body);
 
@@ -35,4 +35,10 @@ export const register = async (req: any, res: any, next: any) => {
   } catch (error) {
     next(error);
   }
+};
+
+export const logout= (req:any,res:any)=>{
+  res.json({
+    messgae:"Logged out successfully!!!",
+  });
 };

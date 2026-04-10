@@ -49,13 +49,12 @@ export const updateTrack = async (id: number, data: any) => {
   const { title, artist, album, genre, duration, releaseYear } = data;
 
   await pool.query(
-    `UPDATE tracks SET 
-      title=?, artist=?, album=?, genre=?, duration=?, releaseYear=?
+    `UPDATE tracks 
+     SET title=?, artist=?, album=?, genre=?, duration=?, releaseYear=? 
      WHERE id=?`,
     [title, artist, album, genre, duration, releaseYear, id]
   );
 };
-
 
 export const deleteTrack = async (id: number) => {
   await pool.query("DELETE FROM tracks WHERE id = ?", [id]);

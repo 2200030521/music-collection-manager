@@ -1,5 +1,5 @@
 import express from "express";
-import { login } from "./auth.controller";
+import { login, logout } from "./auth.controller";
 import { register } from "./auth.controller";
 
 
@@ -7,5 +7,5 @@ const router = express.Router();
 
 router.post("/login", login);
 router.post("/register",register);
-
+router.post("/logout",logout);
 export default router;

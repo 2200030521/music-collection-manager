@@ -1,28 +1,28 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-type User = {
-  role: string;
-  email: string;
-};
-
-type AuthType = {
-  user: User | null;
-  login: (data: any) => void;
-  logout: () => void;
-};
-
-const AuthContext = createContext<AuthType | null>(null);
+const AuthContext = createContext<any>(null);
 
 export const AuthProvider = ({ children }: any) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState(null);
 
   const login = (data: any) => {
-    localStorage.setItem("token", data.token);
-    setUser(data.user);
-  };
+  localStorage.setItem("token", data.token);
+  localStorage.setItem("user", JSON.stringify(data.user));
+  setUser(data.user);
+};
+
+useEffect(() => {
+  const storedUser = localStorage.getItem("user");
+
+  if (storedUser) {
+    setUser(JSON.parse(storedUser));
+  }
+}, []);
+
 
   const logout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("user");
     setUser(null);
   };
 
@@ -33,4 +33,4 @@ export const AuthProvider = ({ children }: any) => {
   );
 };
 
-export const useAuth = () => useContext(AuthContext)!;
+export const useAuth=()=>useContext(AuthContext);

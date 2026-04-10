@@ -22,3 +22,11 @@ export const toggleAdminService = async (id: number) => {
 export const deleteAdminService = async (id: number) => {
   await userModel.deleteUser(id);
 };
+
+export const updateUserService = async (id: number, data: any) => {
+  await userModel.updateUser(id, data);
+};
+
+export const getUserById = async (id: number) => {
+  return await userModel.getUserById(id);
+};

@@ -30,3 +30,21 @@ export const toggleUserStatus = async (id: number) => {
 export const deleteUser = async (id: number) => {
   await pool.query("DELETE FROM users WHERE id = ?", [id]);
 };
+
+export const updateUser = async (id: number, data: any) => {
+  const { name, email } = data;
+
+  await pool.query(
+    `UPDATE users SET name=?, email=? WHERE id=?`,
+    [name, email, id]
+  );
+};
+
+export const getUserById = async (id: number) => {
+  const [rows]: any = await pool.query(
+    "SELECT id, name, email FROM users WHERE id = ?",
+    [id]
+  );
+
+  return rows[0];
+};
